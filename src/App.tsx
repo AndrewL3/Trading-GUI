@@ -1,15 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+
+type PriceMap = { [symbol: string]: number | undefined };
+
+export default function App() {
+  const [prices, setPrices] = useState<PriceMap>({
+    btcusdt: undefined,
+    ethusdt: undefined,
+  });
+
 
   return (
-    <>  
+    <>
+      <h1>Watchlist</h1>
+      <div>
+        BTC/USDT: <span>{(prices.btcusdt)}</span>
+      </div>
+      <div>
+        ETH/USDT: <span>{(prices.ethusdt)}</span>
+      </div>
     </>
-  )
+  );
 }
-
-export default App
