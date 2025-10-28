@@ -1,26 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 import { connectBinanceMarketStream } from "./services/binanceMarketStream";
-import btcLogo from "./assets/btc.jpg"; 
+
+import btcLogo from "./assets/btsc.png";
 import ethLogo from "./assets/eth.png";
 
-type PriceMap = { [symbol: string]: number | undefined };
+
+
+const SYMBOL_CONFIG = [
+  { symbol: "btcusdt", label: "BTC/USDT", logo: btcLogo },
+  { symbol: "ethusdt", label: "ETH/USDT", logo: ethLogo },
+] as const;
+
+type PriceMap = Record<string, number | undefined>;
 
 export default function App() {
-  const [prices, setPrices] = useState<PriceMap>({
-    btcusdt: undefined,
-    ethusdt: undefined,
-  });
+  const [prices, setPrices] = useState<PriceMap>(() =>
+    Object.fromEntries(SYMBOL_CONFIG.map((c) => [c.symbol, undefined]))
+  );
 
 
   const prevRef = useRef<PriceMap>({});
 
   useEffect(() => {
-    const ws = connectBinanceMarketStream(["btcusdt", "ethusdt"], (symbol, price) => {
+    const symbols = SYMBOL_CONFIG.map((c) => c.symbol);
+    const ws = connectBinanceMarketStream(symbols, (symbol, price) => {
       setPrices((prev) => ({ ...prev, [symbol]: price }));
     });
+
     return () => ws.close();
   }, []);
-
 
   useEffect(() => {
     prevRef.current = prices;
@@ -31,24 +39,20 @@ export default function App() {
       ? `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
       : "—";
 
-  const colorAndArrow = (symbol: keyof PriceMap) => {
+  const colorAndArrow = (symbol: string) => {
     const curr = prices[symbol];
     const prev = prevRef.current[symbol];
     if (typeof curr === "number" && typeof prev === "number") {
       if (curr > prev) return { color: "rgb(87, 187, 118)", arrow: " ▲" };
       if (curr < prev) return { color: "rgb(239, 83, 80)", arrow: " ▼" };
     }
-    return { color: "white", arrow: "" }; 
+    return { color: "white", arrow: "" };
   };
 
-  const Row = (
-    label: "BTC/USDT" | "ETH/USDT",
-    symbol: "btcusdt" | "ethusdt",
-    logo: string
-  ) => {
+  const Row = (label: string, symbol: string, logo: string) => {
     const { color, arrow } = colorAndArrow(symbol);
     return (
-      <div className="row">
+      <div key={symbol} className="row">
         <div className="left">
           <img className="logo" src={logo} alt={`${label} logo`} />
           <div>
@@ -71,14 +75,16 @@ export default function App() {
       <header className="header">
         <h1 className="title">Watchlist</h1>
       </header>
-
       <div className="list">
-        {Row("BTC/USDT", "btcusdt", btcLogo)}
-        {Row("ETH/USDT", "ethusdt", ethLogo)}
+        {SYMBOL_CONFIG.map(({ symbol, label, logo }) => Row(label, symbol, logo))}
       </div>
-
-    
-
+    <p className="note">Last updated: {new Date().toLocaleTimeString()}</p>
     </div>
   );
 }
+
+
+
+
+
+
