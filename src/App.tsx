@@ -24,15 +24,16 @@ export default function App() {
   useEffect(() => {
     const symbols = SYMBOL_CONFIG.map((c) => c.symbol);
     const ws = connectBinanceMarketStream(symbols, (symbol, price) => {
-      setPrices((prev) => ({ ...prev, [symbol]: price }));
+      setPrices((prev) => {
+      const prevPrice = prev[symbol];
+      prevRef.current[symbol] = prevPrice;
+      return { ...prev, [symbol]: price };
     });
+  });
 
-    return () => ws.close();
-  }, []);
+  return () => ws.close();
+}, []);
 
-  useEffect(() => {
-    prevRef.current = prices;
-  }, [prices]);
 
   const fmt = (n: number | undefined) =>
     typeof n === "number"
