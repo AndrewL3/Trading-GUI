@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { connectBinanceMarketStream } from "./services/binanceMarketStream";
 import { useAuth } from "./context/AuthContext";
 import OrderForm from "./components/OrderForm";
+import OrderHistory from "./components/OrderHistory";
 
 import btcLogo from "./assets/btsc.png";
 import ethLogo from "./assets/eth.png";
@@ -170,6 +171,7 @@ export default function App() {
         onCreated={() => {
         }}
         />
+      <OrderHistory symbol={autoSymbol}/>
         </div>
       </div>
 
