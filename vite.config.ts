@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/binance': {
-        target: 'https://testnet.binance.vision/api',
+        target: 'https://testnet.binance.vision',
         changeOrigin: true,
         secure: true,
         rewrite: (path) => path.replace(/^\/binance/, ''),
