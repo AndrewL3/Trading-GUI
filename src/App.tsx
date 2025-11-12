@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { connectBinanceMarketStream } from "./services/binanceMarketStream";
 import { useAuth } from "./context/AuthContext";
+import OrderForm from "./components/OrderForm";
 
 import btcLogo from "./assets/btsc.png";
 import ethLogo from "./assets/eth.png";
@@ -20,7 +21,10 @@ export default function App() {
 
   const prevRef = useRef<PriceMap>({});
   const wsRef = useRef<WebSocket | null>(null);
+  const symbolsUpper = SYMBOL_CONFIG.map((s) => s.label.replace("/", ""));
 
+  const [autoSymbol, setAutoSymbol] = useState<string>("BTCUSDT")
+  const [autoPrice, setAutoPrice] = useState<string>("")
   const { apiKey, apiSecret, baseUrl, setKeys, resetKeys, isConfigured } = useAuth();
   const [tmpKey, setTmpKey] = useState(apiKey);
   const [tmpSecret, setTmpSecret] = useState(apiSecret);
@@ -70,13 +74,20 @@ export default function App() {
       setAcctStatus(`Validation failed: ${e?.message ?? e}`);
     }
   }
+  
+  function onRowClick(lower: string) {
+    const upper = lower.toUpperCase();
+    setAutoSymbol(upper);
+    const px = prices[lower];
+    setAutoPrice(px !== undefined ? String(px) : "");
+  }
 
 
 
   const Row = (label: string, symbol: string, logo: string) => {
     const { color, arrow } = colorAndArrow(symbol);
     return (
-      <div key={symbol} className="row" role="button">
+      <div key={symbol} className="row" role="button" onClick={() => onRowClick(symbol)}>
         <div className="left">
           <img className="logo" src={logo} alt={`${label} logo`} />
           <div className="desc">
@@ -105,6 +116,9 @@ export default function App() {
           <div className="list">
             {SYMBOL_CONFIG.map(({ symbol, label, logo }) => Row(label, symbol, logo))}
           </div>
+          <p className="note">
+            Click a ticker to reset and populate the order form with symbol + current price.
+          </p>
         </div>
 
         <div className="col">
@@ -149,6 +163,13 @@ export default function App() {
             {acctStatus && <div className="note">{acctStatus}</div>}
           </div>
 
+      <OrderForm
+        symbols={symbolsUpper}
+        initialSymbol={autoSymbol}
+        initialPrice={autoPrice}
+        onCreated={() => {
+        }}
+        />
         </div>
       </div>
 
