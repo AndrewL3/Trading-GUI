@@ -23,6 +23,7 @@ const format = (v: string | number | undefined) => {
 
 export default function OrderHistory({ symbol }: { symbol: string}) {
     const { apiKey, apiSecret, baseUrl, isConfigured } = useAuth();
+    const [open, setOpen] = useState(true);
     const [rows, setRows] = useState<Order[]>([]);
     const [err, setErr] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -48,8 +49,18 @@ export default function OrderHistory({ symbol }: { symbol: string}) {
 
 
     return (
-        <div className="panel">
-            <h3>Order History - {symbol}</h3>
+        <div className="panel collapsible">
+            <button
+                type="button"
+                className="panel-head"
+                aria-expanded={open}
+                onClick={() => setOpen(v => !v)}
+            >
+                <span className="panel-chev">▸</span>
+                <span className="panel-title">Order History — {symbol}</span>
+            </button>
+            {open && (
+                <div className="panel-body">
             {!isConfigured && <div className="warn">Enter keys to view history.</div>}
             {busy && <div className="note">Loading...</div>}
             {err && <div className="error">{err}</div>}
@@ -59,7 +70,6 @@ export default function OrderHistory({ symbol }: { symbol: string}) {
                     <div>Side</div>
                     <div>Price</div>
                     <div>Qty</div>
-                    <div>Filled</div>
                     <div>Status</div>
                     <div>OrderId</div>
                 </div>
@@ -69,7 +79,6 @@ export default function OrderHistory({ symbol }: { symbol: string}) {
             <div>{r.side}</div>
             <div>{format(r.price)}</div>
             <div>{format(r.origQty)}</div>
-            <div>{format(r.executedQty)}</div>
             <div>{r.status}</div>
             <div>{r.orderId}</div>
           </div>
@@ -84,5 +93,7 @@ export default function OrderHistory({ symbol }: { symbol: string}) {
             </button>
             </div>
         </div>
+        )}
+    </div>
     );
 }

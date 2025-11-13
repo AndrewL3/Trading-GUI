@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { restClient } from "../services/binanceRest";
 
 type Trade = {
+    orderId: number;
     id: number;
     time: number;
     price: string;
@@ -20,6 +21,7 @@ const format = (v: string | number | undefined) => {
 
 export default function TradeHistory({ symbol }: { symbol:string }) {
     const { apiKey, apiSecret, baseUrl, isConfigured } = useAuth();
+    const [open, setOpen] = useState(true);
     const [rows, setRows] = useState<Trade[]>([]);
     const [err, setErr] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -44,8 +46,19 @@ export default function TradeHistory({ symbol }: { symbol:string }) {
     }, [symbol, isConfigured]);
 
     return (
-        <div className="panel">
-            <h3>Trade History — {symbol}</h3>
+        <div className="panel collapsible">
+            <button
+                type="button"
+                className="panel-head"
+                aria-expanded={open}
+                onClick={() => setOpen(v => !v)}
+            >
+                <span className="panel-chev">▸</span>
+                <span className="panel-title">Trade History — {symbol}</span>
+            </button>
+
+            {open && (
+            <div className="panel-body">
             {!isConfigured && <div className="warn">Enter keys to view history.</div>}
             {busy && <div className="note">Loading...</div>}
             {err && <div className="error">{err}</div>}
@@ -56,13 +69,15 @@ export default function TradeHistory({ symbol }: { symbol:string }) {
                     <div>Price</div>
                     <div>Qty</div>
                     <div>OrderId</div>
+                    <div>TradeId</div>
                 </div>
                 {rows.map((r) => (
-                   <div className="trow" key={r.id}>
+                   <div className="trow" key={r.orderId}>
                       <div>{new Date(r.time).toLocaleString()}</div>
                       <div>{r.isBuyer ? "BUY" : "SELL"}</div>
                       <div>{format(r.price)}</div>
                       <div>{format(r.qty)}</div>
+                      <div>{r.orderId}</div>
                       <div>{r.id}</div>
                     </div>
                 ))}
@@ -76,5 +91,7 @@ export default function TradeHistory({ symbol }: { symbol:string }) {
                 </button>
             </div>
         </div>
+    )}
+    </div>
     );
 }

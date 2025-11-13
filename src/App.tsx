@@ -3,10 +3,11 @@ import { connectBinanceMarketStream } from "./services/binanceMarketStream";
 import { useAuth } from "./context/AuthContext";
 import OrderForm from "./components/OrderForm";
 import OrderHistory from "./components/OrderHistory";
+import TradeHistory from "./components/TradeHistory";
 
 import btcLogo from "./assets/btsc.png";
 import ethLogo from "./assets/eth.png";
-import TradeHistory from "./components/TradeHistory";
+
 
 const SYMBOL_CONFIG = [
   { symbol: "btcusdt", label: "BTC/USDT", logo: btcLogo },
@@ -30,7 +31,6 @@ export default function App() {
   const { apiKey, apiSecret, baseUrl, setKeys, resetKeys, isConfigured } = useAuth();
   const [tmpKey, setTmpKey] = useState(apiKey);
   const [tmpSecret, setTmpSecret] = useState(apiSecret);
-  const [tmpBase, setTmpBase] = useState(baseUrl);
   const [acctStatus, setAcctStatus] = useState<string>("");
 
 
@@ -69,7 +69,7 @@ export default function App() {
     setAcctStatus("Validating...");
     try {
       const { restClient } = await import("./services/binanceRest");
-      const rc = restClient(tmpBase, tmpKey, tmpSecret);
+      const rc = restClient(baseUrl, tmpKey, tmpSecret);
       await rc.getAccount();
       setAcctStatus("Validation successful!");
     } catch (e: any) {
@@ -121,23 +121,40 @@ export default function App() {
           <p className="note">
             Click a ticker to reset and populate the order form with symbol + current price.
           </p>
+          <div className="panel usage">
+            <h3>Usage</h3>
+            <div className="steps">
+              <div>Authenticate with GitHub on the Binance Spot Test network site <a href="https://testnet.binance.vision/" target="_blank">here</a>.
+              Generate and enter the API key and the secret key, press "Validate" and then "Use Keys".
+              </div>
+            
+            </div>
+            <div className="callout">
+              <b>Note:</b> If you see a timestamp error (code <code>-1021</code>) when attempting to validate, your machine's system clock may be out of sync.
+              Sync your OS time and then revalidate.
+            <br />
+          </div>
+          
+</div> 
+            <p className="note">Last updated: {new Date().toLocaleTimeString()}</p>
+
         </div>
 
         <div className="col">
           <div className="panel">
-            <h3>Enter your API keys</h3>
+            <h3>Enter your keys</h3>
             <div className="form-row">
-              <label>API Key</label>
+              <label>API Key:</label>
               <input value={tmpKey} onChange={(e) => setTmpKey(e.target.value)} />
             </div>
             <div className="form-row">
-              <label>API Secret</label>
+              <label>Secret Key:</label>
               <input value={tmpSecret} onChange={(e) => setTmpSecret(e.target.value)} />
             </div>
             <div className="form-actions">
               <button
                 onClick={() => {
-                  setKeys({ apiKey: tmpKey, apiSecret: tmpSecret, baseUrl: tmpBase });
+                  setKeys({ apiKey: tmpKey, apiSecret: tmpSecret});
                 }}
               >
                 Use Keys
@@ -177,7 +194,7 @@ export default function App() {
         </div>
       </div>
 
-      <p className="note">Last updated: {new Date().toLocaleTimeString()}</p>
+      
     </div>
   );
 }

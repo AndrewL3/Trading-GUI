@@ -12,6 +12,7 @@ type OrderFormProps = {
 
 export default function OrderForm({ initialSymbol, initialPrice, onCreated, symbols }: OrderFormProps) {
     const { apiKey, apiSecret, baseUrl, isConfigured } = useAuth();
+    const [open, setOpen] = useState(true);
     const [symbol, setSymbol] = useState(initialSymbol || symbols[0]);
     const [side, setSide] = useState<Side>("BUY");
     const [price, setPrice] = useState(initialPrice || "");
@@ -64,8 +65,18 @@ export default function OrderForm({ initialSymbol, initialPrice, onCreated, symb
     }
 
     return (
-        <div className="panel">
-            <h3>Create Limit Order</h3>
+        <div className="panel collapsible">
+            <button
+                type="button"
+                className="panel-head"
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+            >
+                <span className="panel-chev">▸</span>
+                <span className="panel-title">Create Limit order</span>
+            </button>
+            {open && (
+                <div className="panel-body">
             {!isConfigured && (
                 <div className="warn">Enter API key/secret to enable trading.</div>
             )}
@@ -131,7 +142,8 @@ export default function OrderForm({ initialSymbol, initialPrice, onCreated, symb
             
             {err && <div className="error">{err}</div>}
             {ok && <div className="ok">{ok}</div>}
-
+            </div>
+            )}
         </div>
     );
 }
