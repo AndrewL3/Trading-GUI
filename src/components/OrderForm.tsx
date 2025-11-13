@@ -11,7 +11,7 @@ type OrderFormProps = {
 };
 
 export default function OrderForm({ initialSymbol, initialPrice, onCreated, symbols }: OrderFormProps) {
-    const { apiKey, apiSecret, baseUrl, isConfigured } = useAuth();
+    const { apiKey, apiSecret, isConfigured } = useAuth();
     const [open, setOpen] = useState(true);
     const [symbol, setSymbol] = useState(initialSymbol || symbols[0]);
     const [side, setSide] = useState<Side>("BUY");

@@ -28,7 +28,7 @@ export default function App() {
 
   const [autoSymbol, setAutoSymbol] = useState<string>("BTCUSDT")
   const [autoPrice, setAutoPrice] = useState<string>("")
-  const { apiKey, apiSecret, baseUrl, setKeys, resetKeys, isConfigured } = useAuth();
+  const { apiKey, apiSecret, setKeys, resetKeys, isConfigured } = useAuth();
   const [tmpKey, setTmpKey] = useState(apiKey);
   const [tmpSecret, setTmpSecret] = useState(apiSecret);
   const [acctStatus, setAcctStatus] = useState<string>("");

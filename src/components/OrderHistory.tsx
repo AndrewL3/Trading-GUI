@@ -22,7 +22,7 @@ const format = (v: string | number | undefined) => {
 };
 
 export default function OrderHistory({ symbol }: { symbol: string}) {
-    const { apiKey, apiSecret, baseUrl, isConfigured } = useAuth();
+    const { apiKey, apiSecret, isConfigured } = useAuth();
     const [open, setOpen] = useState(true);
     const [rows, setRows] = useState<Order[]>([]);
     const [err, setErr] = useState<string | null>(null);
