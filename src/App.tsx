@@ -6,6 +6,7 @@ import OrderHistory from "./components/OrderHistory";
 
 import btcLogo from "./assets/btsc.png";
 import ethLogo from "./assets/eth.png";
+import TradeHistory from "./components/TradeHistory";
 
 const SYMBOL_CONFIG = [
   { symbol: "btcusdt", label: "BTC/USDT", logo: btcLogo },
@@ -172,6 +173,7 @@ export default function App() {
         }}
         />
       <OrderHistory symbol={autoSymbol}/>
+      <TradeHistory symbol={autoSymbol}/>
         </div>
       </div>
 
