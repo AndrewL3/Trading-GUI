@@ -28,7 +28,7 @@ async function signedFetch(
   const signature = await hmacSha256Hex(apiSecret, payload);
   p.set("signature", signature);
 
-const base = import.meta.env.DEV ? '/binance' : (baseUrl || 'https://testnet.binance.vision/api');
+const base = '/binance';
 const url = `${base}/api/v3${path}${method === 'GET' ? `?${p.toString()}` : ''}`;
 
 
