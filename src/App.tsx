@@ -69,7 +69,7 @@ export default function App() {
     setAcctStatus("Validating...");
     try {
       const { restClient } = await import("./services/binanceRest");
-      const rc = restClient(baseUrl, tmpKey, tmpSecret);
+      const rc = restClient(tmpKey, tmpSecret);
       await rc.getAccount();
       setAcctStatus("Validation successful!");
     } catch (e: any) {

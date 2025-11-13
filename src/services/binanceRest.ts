@@ -12,7 +12,6 @@ async function hmacSha256Hex(secret: string, payload: string): Promise<string> {
 }
 
 async function signedFetch(
-  baseUrl: string,
   apiKey: string,
   apiSecret: string,
   path: string,
@@ -57,7 +56,7 @@ const url = `${base}/api/v3${path}${method === 'GET' ? `?${p.toString()}` : ''}`
   }
 }
 
-export function restClient(baseUrl: string, apiKey: string, apiSecret: string) {
+export function restClient(apiKey: string, apiSecret: string) {
   return {
     createOrder: (args: {
       symbol: string;
@@ -67,7 +66,7 @@ export function restClient(baseUrl: string, apiKey: string, apiSecret: string) {
       price: string;
       quantity: string;
       newClientOrderId?: string;
-    }) => signedFetch(baseUrl, apiKey, apiSecret, "/order", "POST", args),
+    }) => signedFetch(apiKey, apiSecret, "/order", "POST", args),
 
     getAllOrders: (args: {
       symbol: string;
@@ -75,7 +74,7 @@ export function restClient(baseUrl: string, apiKey: string, apiSecret: string) {
       orderId?: number;
       startTime?: number;
       endTime?: number;
-    }) => signedFetch(baseUrl, apiKey, apiSecret, "/allOrders", "GET", args),
+    }) => signedFetch(apiKey, apiSecret, "/allOrders", "GET", args),
 
     getMyTrades: (args: {
       symbol: string;
@@ -83,8 +82,8 @@ export function restClient(baseUrl: string, apiKey: string, apiSecret: string) {
       fromId?: number;
       startTime?: number;
       endTime?: number;
-    }) => signedFetch(baseUrl, apiKey, apiSecret, "/myTrades", "GET", args),
+    }) => signedFetch(apiKey, apiSecret, "/myTrades", "GET", args),
 
-    getAccount: () => signedFetch(baseUrl, apiKey, apiSecret, "/account", "GET", {}),
+    getAccount: () => signedFetch(apiKey, apiSecret, "/account", "GET", {}),
   };
 }

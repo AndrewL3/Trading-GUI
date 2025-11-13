@@ -37,7 +37,7 @@ export default function OrderForm({ initialSymbol, initialPrice, onCreated, symb
         if (!canSubmit) return;
         try {
             setBusy(true);
-            const rc = restClient(baseUrl, apiKey, apiSecret);
+            const rc = restClient(apiKey, apiSecret);
             const payload = {
                 symbol,
                 side,

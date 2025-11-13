@@ -31,7 +31,7 @@ export default function TradeHistory({ symbol }: { symbol:string }) {
         try {
             setBusy(true);
             setErr(null);
-            const rc = restClient(baseUrl, apiKey, apiSecret);
+            const rc = restClient(apiKey, apiSecret);
             const out = await rc.getMyTrades({ symbol, limit: 100 });
             setRows([...out].sort((a: Trade, b: Trade) => b.time - a.time));
         }   catch (e: any) {
