@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/binance/:path*", "destination": "https://testnet.binance.vision/:path*" }
+  ]
+}
